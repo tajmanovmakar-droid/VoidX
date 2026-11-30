@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOIDX — Монохромный клиент нового поколения</title>
+<style>
+  :root {
+    --bg: #0B0B0D;
+    --card: #141418;
+    --stroke: rgba(255,255,255,0.12);
+    --text: #F2F2F5;
+    --muted: #9A9AA6;
+    --btn-bg: #FFFFFF;
+    --btn-fg: #0B0B0D;
+  }
+  body.glass {
+    --card: rgba(255,255,255,0.06);
+    --stroke: rgba(255,255,255,0.22);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+  body {
+    background: var(--bg); color: var(--text); min-height: 100vh;
+    overflow-x: hidden; position: relative; padding: 24px 16px 64px;
+  }
+  .bg-flowers { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .fl {
+    position: absolute; border-radius: 42% 58% 63% 37% / 45% 38% 62% 55%;
+    filter: blur(70px); opacity: 0.45; animation: spin 26s linear infinite;
+  }
+  .fl.a { width: 320px; height: 320px; background: #2D2D38; top: -60px; left: -80px; }
+  .fl.b { width: 380px; height: 380px; background: #22222B; bottom: -80px; right: -90px; animation-direction: reverse; animation-duration: 34s; }
+  .fl.c { width: 260px; height: 260px; background: #3A3A48; top: 42%; left: 30%; animation-duration: 22s; }
+  @keyframes spin { from { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(1.08); } to { transform: rotate(360deg) scale(1); } }
+
+  .wrap { position: relative; z-index: 2; max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 6px 4px; }
+  .brand { font-size: 20px; font-weight: 800; letter-spacing: 3px; display: flex; align-items: center; gap: 8px; }
+  .pill-switch {
+    background: var(--card); border: 1px solid var(--stroke); color: var(--text);
+    padding: 8px 14px; border-radius: 99px; font-size: 12px; font-weight: 700; cursor: pointer;
+    backdrop-filter: blur(18px); transition: transform .25s cubic-bezier(.34,1.56,.64,1);
+  }
+  .pill-switch:active { transform: scale(0.92); }
+
+  .hero {
+    background: var(--card); border: 1px solid var(--stroke); border-radius: 32px;
+    padding: 32px 24px; text-align: center; backdrop-filter: blur(22px);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+  }
+  .saturn-wrap {
+    width: 112px; height: 112px; margin: 0 auto 18px; display: grid; place-items: center;
+    animation: float 5s ease-in-out infinite;
+  }
+  @keyframes float { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-7px) rotate(4deg); } }
+  h1 { font-size: 32px; font-weight: 900; letter-spacing: -0.5px; }
+  .tagline { color: var(--muted); font-size: 14px; line-height: 1.5; margin: 10px auto 24px; max-width: 400px; }
+
+  .dl-btn {
+    display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%;
+    background: var(--btn-bg); color: var(--btn-fg); text-decoration: none;
+    padding: 16px 24px; border-radius: 99px; font-size: 16px; font-weight: 800;
+    transition: transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .25s;
+    box-shadow: 0 10px 30px rgba(255,255,255,0.16);
+  }
+  .dl-btn:hover { transform: translateY(-2px) scale(1.01); }
+  .dl-btn:active { transform: scale(0.95); }
+  .meta { display: flex; justify-content: center; gap: 14px; margin-top: 14px; font-size: 12px; color: var(--muted); }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .card {
+    background: var(--card); border: 1px solid var(--stroke); border-radius: 24px;
+    padding: 18px; backdrop-filter: blur(18px);
+    transition: transform .3s cubic-bezier(.34,1.56,.64,1);
+  }
+  .card:active { transform: scale(0.96); }
+  .card h3 { font-size: 15px; font-weight: 800; margin-bottom: 6px; }
+  .card p { font-size: 12px; color: var(--muted); line-height: 1.45; }
+  .full { grid-column: span 2; }
+
+  .steps { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+  .step { display: flex; align-items: center; gap: 12px; font-size: 13px; color: #D4D4DC; }
+  .num {
+    width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,0.1);
+    display: grid; place-items: center; font-weight: 800; font-size: 12px; flex-shrink: 0;
+  }
+  footer { text-align: center; color: #6E6E7A; font-size: 12px; letter-spacing: 2px; margin-top: 14px; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="bg-flowers"><div class="fl a"></div><div class="fl b"></div><div class="fl c"></div></div>
+
+<div class="wrap">
+  <header>
+    <div class="brand">🪐 VOIDX</div>
+    <button class="pill-switch" id="styleBtn" onclick="toggleStyle()">✨ Liquid Glass</button>
+  </header>
+
+  <section class="hero">
+    <div class="saturn-wrap">
+      <svg width="110" height="110" viewBox="0 0 120 120" fill="none">
+        <circle cx="60" cy="60" r="26" fill="#F2F2F5"/>
+        <ellipse cx="60" cy="60" rx="50" ry="13" transform="rotate(-24 60 60)" stroke="#FFFFFF" stroke-width="5.5"/>
+      </svg>
+    </div>
+    <h1>VOIDX Mod</h1>
+    <p class="tagline">Монохромный клиент нового поколения без лишнего шума. Чистая лента, смена региона в один тап, загрузки без водяных знаков и кастомная физика анимаций.</p>
+    <a class="dl-btn" href="https://github.com/tajmanovmakar-droid/VoidX/releases/download/v1.0/VOIDX_Release_mod.1.apk">
+      <span>⬇ Скачать VOIDX APK</span>
+    </a>
+    <div class="meta">
+      <span>Версия: 48.0.3</span>
+      <span>•</span>
+      <span>Android 6.0+</span>
+      <span>•</span>
+      <span>527 МБ</span>
+    </div>
+  </section>
+
+  <div class="grid">
+    <div class="card">
+      <h3>🎨 Material You & Glass</h3>
+      <p>Переключайся между плотным угольным монохромом и полупрозрачным жидким стеклом.</p>
+    </div>
+    <div class="card">
+      <h3>🌍 Смена региона</h3>
+      <p>США, Казахстан, Германия, Нидерланды и Япония — переключение страны без перезапуска.</p>
+    </div>
+    <div class="card">
+      <h3>📥 Чистые загрузки</h3>
+      <p>Скачивание видео, фото и аудио без водяных знаков, скрытие рекламы и эфиров.</p>
+    </div>
+    <div class="card">
+      <h3>🦘 Spring & Blur</h3>
+      <p>Настройка силы прыгучести интерфейса, цвета лайков и режим Motion Blur.</p>
+    </div>
+    <div class="card full">
+      <h3>⚡ Быстрая установка</h3>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><div>Нажми <b>«Скачать VOIDX APK»</b> выше и дождись загрузки файла.</div></div>
+        <div class="step"><div class="num">2</div><div>Открой скачанный <b>VOIDX_Release.apk</b> и разреши установку из этого источника.</div></div>
+        <div class="step"><div class="num">3</div><div>Для работы ленты в РФ используй в связке с <b>VOIDX Plugin</b>.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>BY: AGAIN • ЭКОСИСТЕМА VOIDX</footer>
+</div>
+
+<script>
+function toggleStyle() {
+  const glass = document.body.classList.toggle('glass');
+  document.getElementById('styleBtn').textContent = glass ? '🎨 Material You' : '✨ Liquid Glass';
+}
+</script>
+</body>
+</html>
